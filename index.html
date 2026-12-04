@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10152f">
+<title>Math Quiz Arena — Kelas 6</title>
+<style>
+:root{--bg:#0b1024;--panel:#151d3b;--panel2:#1d2850;--text:#f6f7ff;--muted:#aab4d6;--purple:#8b5cf6;--cyan:#22d3ee;--green:#34d399;--red:#fb7185;--gold:#fbbf24}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 10%,#27336b 0,transparent 35%),radial-gradient(circle at 90% 80%,#3b1f68 0,transparent 32%),var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif;padding:22px}
+.wrap{max-width:980px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.brand{font-weight:900;letter-spacing:.5px;font-size:19px}.brand span{color:var(--cyan)}.pill{border:1px solid #39456e;border-radius:99px;padding:8px 12px;color:var(--muted);font-size:12px}
+.hero{text-align:center;padding:26px 10px 20px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(34px,7vw,60px);line-height:1.02;margin:12px 0;background:linear-gradient(90deg,#fff,#a5b4fc,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);margin:10px auto;max-width:560px}
+.layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(250px,.8fr);gap:18px;align-items:start}.panel{background:linear-gradient(150deg,rgba(29,40,80,.96),rgba(18,25,52,.96));border:1px solid #35416b;border-radius:22px;padding:22px;box-shadow:0 18px 55px #0005}
+h2{margin:0 0 14px;font-size:21px}.field{display:block;text-align:left;color:var(--muted);font-size:13px;font-weight:700;margin:15px 0 7px}input,select{width:100%;padding:14px 15px;border:1px solid #46527d;border-radius:12px;background:#0d1430;color:white;font:inherit;outline:none}input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #22d3ee22}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.level{padding:12px 6px;border:1px solid #46527d;background:#111a38;color:white;border-radius:12px;cursor:pointer;font-weight:800}.level small{display:block;color:var(--muted);font-weight:500;margin-top:4px}.level.active{border-color:var(--cyan);background:#16415a}
+.btn{border:0;border-radius:13px;padding:14px 18px;font-weight:900;font-size:15px;cursor:pointer;color:#071225;background:linear-gradient(90deg,var(--cyan),#a5f3fc);width:100%;margin-top:16px;box-shadow:0 8px 22px #22d3ee25}.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}.btn.secondary{background:#29365f;color:white;border:1px solid #53618d;box-shadow:none}.btn:disabled{opacity:.5;cursor:not-allowed}
+.statrow{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:13px}.stat{background:#0e1632;border:1px solid #35416b;border-radius:13px;padding:11px;text-align:center;flex:1}.stat b{display:block;color:white;font-size:20px;margin-top:3px}
+.progress{height:8px;background:#0c1430;border-radius:99px;overflow:hidden;margin:16px 0}.progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--cyan));transition:width .2s}
+.question{font-size:clamp(20px,4vw,27px);font-weight:800;line-height:1.35;margin:22px 0}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer{border:1px solid #485680;background:#111a38;color:white;border-radius:13px;padding:15px;text-align:left;font-size:16px;font-weight:700;cursor:pointer;min-height:58px}.answer:hover:not(:disabled){border-color:var(--cyan);background:#1a2d53}.answer.correct{border-color:var(--green);background:#104537}.answer.wrong{border-color:var(--red);background:#512638}.feedback{min-height:28px;margin-top:14px;color:var(--muted);font-weight:700}.hidden{display:none!important}
+.side-title{display:flex;justify-content:space-between;align-items:center}.rank{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #344064}.rank:last-child{border:0}.medal{font-size:20px;width:28px}.rankname{flex:1;min-width:0}.rankname b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rankname small{color:var(--muted)}.points{font-weight:900;color:var(--gold)}
+.note{color:var(--muted);font-size:12px;line-height:1.5;margin-top:14px}.result{text-align:center;padding:12px}.result .score{font-size:54px;font-weight:1000;color:var(--gold);margin:10px}.tag{display:inline-block;background:#24365d;color:#bdefff;padding:6px 10px;border-radius:99px;font-size:12px;font-weight:800}
+footer{text-align:center;color:#8792b8;font-size:12px;margin:22px 0 8px}
+@media(max-width:760px){body{padding:13px}.layout{grid-template-columns:1fr}.hero{padding-top:18px}.panel{padding:18px}.top{margin-bottom:8px}}
+@media(max-width:390px){.answers{grid-template-columns:1fr}.levels{gap:5px}.level{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><div class="brand">⚡ MATH <span>QUIZ ARENA</span></div><div class="pill">EDISI KELAS 6 • RASIO & PECAHAN</div></div>
+ <header class="hero"><div class="eyebrow">THINK FAST • PLAY SMART</div><h1>Math Quiz Arena</h1><p>Asah kemampuan rasio dan pecahan. Pilih level, jawab sebanyak mungkin dalam 60 detik, dan kumpulkan skor tertinggi!</p></header>
+ <div class="layout">
+  <main class="panel">
+   <section id="startScreen">
+    <h2>🎮 Siap bertanding?</h2>
+    <label class="field" for="playerName">NAMA PEMAIN</label><input id="playerName" maxlength="18" placeholder="Masukkan nama kamu" autocomplete="nickname">
+    <div class="field">PILIH LEVEL</div>
+    <div class="levels">
+     <button class="level active" data-level="easy">🟢 Easy<small>Dasar</small></button>
+     <button class="level" data-level="medium">🟡 Medium<small>Menengah</small></button>
+     <button class="level" data-level="hard">🔴 Hard<small>Tantangan</small></button>
+    </div>
+    <button class="btn" id="startBtn">MULAI GAME 🚀</button>
+    <p class="note">Setiap permainan mengambil soal dan mengacak pilihan jawaban. Waktu bermain 60 detik.</p>
+   </section>
+   <section id="quizScreen" class="hidden">
+    <div class="statrow"><div class="stat">WAKTU<b id="time">60s</b></div><div class="stat">SKOR<b id="score">0</b></div><div class="stat">TERJAWAB<b id="answered">0</b></div></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <div class="statrow"><span id="levelLabel" class="tag">EASY</span><span id="questionCount">Soal 1</span></div>
+    <div class="question" id="questionText"></div>
+    <div class="answers" id="answers"></div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <button class="btn secondary" id="quitBtn">Akhiri permainan</button>
+   </section>
+   <section id="resultScreen" class="hidden result">
+    <div class="eyebrow">HASIL PERTANDINGAN</div><h2 id="resultTitle">Waktu habis!</h2>
+    <div class="score" id="finalScore">0</div><div class="tag" id="finalLevel">EASY</div>
+    <p id="resultSummary"></p>
+    <button class="btn" id="againBtn">MAIN LAGI 🔄</button>
+    <button class="btn secondary" id="homeBtn">KEMBALI KE MENU</button>
+   </section>
+  </main>
+  <aside class="panel">
+   <div class="side-title"><h2>🏆 Leaderboard</h2><span class="tag">TOP 10</span></div>
+   <div id="leaderboard"></div>
+   <button class="btn secondary" id="clearBoardBtn">Hapus skor di perangkat ini</button>
+   <p class="note">Leaderboard pada versi ini tersimpan di perangkat/browser yang dipakai. Agar semua teman melihat papan skor yang sama, game perlu dihubungkan ke database online (misalnya Firebase).</p>
+   <p class="note">💡 Tips: sederhanakan rasio dengan membagi kedua angka dengan bilangan yang sama. Untuk pecahan, samakan penyebut saat penjumlahan atau pengurangan.</p>
+  </aside>
+ </div>
+ <footer>Dibuat untuk belajar sambil bermain • Math Quiz Arena</footer>
+</div>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const state = {name:"",level:"easy",score:0,answered:0,time:60,current:null,deck:[],timer:null,locked:false};
+const levelNames={easy:"EASY",medium:"MEDIUM",hard:"HARD"};
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const frac=(n,d)=>{const g=gcd(n,d);return `${n/g}/${d/g}`};
+const makeQ=(question,correct,distractors,explain)=>({question,correct:String(correct),choices:[String(correct),...distractors.map(String)],explain});
+
+// Build a large pool of unique, curriculum-aligned questions using number patterns.
+function buildBank(){
+ const bank=[];
+ // Ratio simplification
+ for(let a=2;a<=14;a++) for(let b=2;b<=14;b++){
+  if(gcd(a,b)===1) continue;
+  const g=gcd(a,b), answer=`${a/g} : ${b/g}`;
+  const opts=[`${a} : ${b}`,`${a/g+1} : ${b/g}`,`${a/g} : ${b/g+1}`,`${b/g} : ${a/g}`].filter(x=>x!==answer);
+  bank.push(makeQ(`Sederhanakan rasio ${a} : ${b}.`,answer,opts.slice(0,3),`Bagi kedua bilangan dengan FPB ${g}.`));
+ }
+ // Equivalent ratios / missing values
+ for(let a=1;a<=9;a++) for(let b=2;b<=10;b++) for(let k=2;k<=4;k++){
+  const answer=a*k, wrong=[answer+1,Math.max(1,answer-1),b*k];
+  bank.push(makeQ(`Rasio ${a} : ${b} setara dengan ${answer} : ...`,b*k,wrong,`Kalikan kedua bagian rasio dengan ${k}: ${a*k} : ${b*k}.`));
+ }
+ // Fraction operations and comparisons
+ for(let d=2;d<=12;d++){
+  for(let n=1;n<d;n++){
+   const n2=(n%d)+1;
+   const sumN=n+n2, sumD=d;
+   if(sumN<sumD) bank.push(makeQ(`Hasil dari ${n}/${d} + ${n2}/${d} adalah ...`,frac(sumN,sumD),[frac(sumN+1,sumD),frac(Math.max(1,sumN-1),sumD),frac(n,sumD)],`Penyebut sama, jumlahkan pembilang: ${n}+${n2}=${sumN}, lalu sederhanakan.`));
+   const diffN=Math.abs(n-n2);
+   bank.push(makeQ(`Hasil dari ${Math.max(n,n2)}/${d} - ${Math.min(n,n2)}/${d} adalah ...`,frac(diffN,d),[frac(diffN+1,d),frac(Math.max(1,diffN-1),d),frac(diffN,d+1)],`Kurangi pembilang karena penyebutnya sama, lalu sederhanakan.`));
+   bank.push(makeQ(`Bentuk paling sederhana dari ${n*2}/${d*2} adalah ...`,frac(n,d),[frac(n*2,d*2),frac(n,d+1),frac(n+1,d)],`Bagi pembilang dan penyebut dengan 2.`));
+  }
+ }
+ // Fraction multiplication and division
+ for(let a=1;a<=6;a++) for(let b=2;b<=8;b++) for(let c=1;c<=5;c++) for(let d=2;d<=7;d++){
+  if(a>=b||c>=d) continue;
+  bank.push(makeQ(`Hasil dari ${a}/${b} × ${c}/${d} adalah ...`,frac(a*c,b*d),[frac(a*c+1,b*d),frac(a*c,b*d+1),frac(a*d,b*c)],`Kalikan pembilang dengan pembilang dan penyebut dengan penyebut.`));
+  if(bank.length>500) break;
+ }
+ return bank;
+}
+const BANK=buildBank();
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function pickQuestions(level){
+ const pool=BANK.filter((q,i)=> level==="easy" ? i%3===0 : level==="medium" ? i%3!==0 : i%4!==0);
+ return shuffle(pool).slice(0,Math.min(100,pool.length));
+}
+function sound(ok){
+ try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=new C(),o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.type="sine";o.frequency.value=ok?740:220;g.gain.setValueAtTime(.12,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.18);o.start();o.stop(ctx.currentTime+.18);o.onended=()=>ctx.close()}catch(e){}
+}
+function show(id){["startScreen","quizScreen","resultScreen"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+document.querySelectorAll(".level").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".level").forEach(x=>x.classList.remove("active"));btn.classList.add("active");state.level=btn.dataset.level}));
+function startGame(){
+ const name=$("playerName").value.trim();if(!name){$("playerName").focus();$("playerName").placeholder="Nama harus diisi dulu!";return}
+ state.name=name;state.score=0;state.answered=0;state.time=60;state.locked=false;state.deck=pickQuestions(state.level);
+ clearInterval(state.timer);show("quizScreen");$("levelLabel").textContent=levelNames[state.level];$("score").textContent="0";$("answered").textContent="0";$("time").textContent="60s";$("progressBar").style.width="0%";
+ nextQuestion();
+ state.timer=setInterval(()=>{state.time--; $("time").textContent=state.time+"s";if(state.time<=10)$("time").style.color="var(--red)";if(state.time<=0)endGame()},1000);
+}
+function nextQuestion(){
+ if(state.deck.length===0){state.deck=pickQuestions(state.level)}
+ state.current=state.deck.pop();state.locked=false;
+ $("questionText").textContent=state.current.question;$("questionCount").textContent=`Soal ${state.answered+1}`;
+ $("feedback").textContent="";
+ const choices=shuffle([...new Set(state.current.choices)]).slice(0,4);
+ if(!choices.includes(state.current.correct))choices[Math.floor(Math.random()*choices.length)]=state.current.correct;
+ $("answers").innerHTML="";
+ shuffle(choices).forEach(choice=>{const b=document.createElement("button");b.className="answer";b.textContent=choice;b.addEventListener("click",()=>answer(b,choice));$("answers").appendChild(b)});
+}
+function answer(button,choice){
+ if(state.locked)return;state.locked=true;const correct=choice===state.current.correct;
+ if(correct){state.score+=10;sound(true);$("feedback").textContent="✅ Benar! "+state.current.explain}else{sound(false);$("feedback").textContent="❌ Belum tepat. Jawaban: "+state.current.correct+". "+state.current.explain}
+ [...$("answers").children].forEach(b=>{b.disabled=true;if(b.textContent===state.current.correct)b.classList.add("correct");else if(b===button)b.classList.add("wrong")});
+ state.answered++;$("score").textContent=state.score;$("answered").textContent=state.answered;$("progressBar").style.width=(state.answered%10)*10+"%";
+ setTimeout(()=>{if(state.time>0)nextQuestion()},850);
+}
+function getBoard(){try{return JSON.parse(localStorage.getItem("mathArenaBoard")||"[]")}catch(e){return []}}
+function saveBoard(){const board=getBoard();board.push({name:state.name,score:state.score,level:levelNames[state.level],date:Date.now()});board.sort((a,b)=>b.score-a.score||a.date-b.date);localStorage.setItem("mathArenaBoard",JSON.stringify(board.slice(0,10)));renderBoard()}
+function renderBoard(){
+ const board=getBoard();$("leaderboard").innerHTML="";
+ if(!board.length){$("leaderboard").innerHTML='<p class="note">Belum ada skor. Jadilah pemain pertama!</p>';return}
+ board.forEach((p,i)=>{const row=document.createElement("div");row.className="rank";const medal=["🥇","🥈","🥉"][i]||`${i+1}.`;const m=document.createElement("div");m.className="medal";m.textContent=medal;const n=document.createElement("div");n.className="rankname";const b=document.createElement("b");b.textContent=p.name;const s=document.createElement("small");s.textContent=p.level;n.append(b,s);const pts=document.createElement("div");pts.className="points";pts.textContent=p.score;row.append(m,n,pts);$("leaderboard").append(row)});
+}
+function endGame(){
+ clearInterval(state.timer);state.time=0;$("time").style.color="white";saveBoard();show("resultScreen");
+ $("resultTitle").textContent=state.score>=80?"🏆 Luar biasa!":state.score>=40?"🔥 Kerja bagus!":"💪 Terus berlatih!";
+ $("finalScore").textContent=state.score;$("finalLevel").textContent=levelNames[state.level];
+ $("resultSummary").textContent=`${state.name}, kamu menjawab ${state.answered} soal dan mendapat ${state.score} poin.`;
+}
+$("startBtn").addEventListener("click",startGame);$("againBtn").addEventListener("click",startGame);$("homeBtn").addEventListener("click",()=>{clearInterval(state.timer);$("time").style.color="white";show("startScreen")});$("quitBtn").addEventListener("click",endGame);
+$("clearBoardBtn").addEventListener("click",()=>{if(confirm("Hapus leaderboard di perangkat ini?")){localStorage.removeItem("mathArenaBoard");renderBoard()}});
+$("playerName").addEventListener("keydown",e=>{if(e.key==="Enter")startGame()});
+renderBoard();
+</script>
+</body>
+</html>
